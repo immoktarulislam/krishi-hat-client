@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { Sparkles, Wand2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Spinner } from './ui';
+import { ImageUpload } from './ImageUpload';
 import { apiFetch } from '@/lib/api';
 import { DISTRICTS } from '@/lib/constants';
 
@@ -68,7 +69,7 @@ export const BatchForm = ({ initial, crops = [], onSubmit, submitLabel = 'Publis
       cropId: form.cropId,
       title: form.title.trim(),
       description: form.description.trim(),
-      image: form.image.trim(),
+      image: (form.image || '').trim(),
       district: form.district,
       harvestDate: new Date(`${form.harvestDate}T12:00:00`).toISOString(),
       totalKg: Number(form.totalKg),
@@ -170,9 +171,15 @@ export const BatchForm = ({ initial, crops = [], onSubmit, submitLabel = 'Publis
       </div>
 
       <div>
-        <label className="label">Image URL</label>
-        <input className="input" placeholder="https://images.unsplash.com/..." value={form.image} onChange={field('image')} />
-        <p className="mt-1 text-[11px] text-muted">Paste a hosted image URL (ImgBB, Unsplash, etc.). Leave empty for a placeholder.</p>
+        <label className="label">Harvest Image</label>
+        <ImageUpload
+          value={form.image}
+          onChange={(v) => set('image', v)}
+          shape="rect"
+          maxWidth={1000}
+          maxHeight={1000}
+          hint="Upload a harvest photo (JPG, PNG or WebP · up to 5 MB) or paste an image URL. Leave empty for a placeholder."
+        />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">

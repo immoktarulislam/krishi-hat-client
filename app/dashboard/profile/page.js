@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Save, UserRound } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/components/AuthProvider';
-import { SmartImage } from '@/components/SmartImage';
+import { ImageUpload } from '@/components/ImageUpload';
 import { PageHeader, PageLoader, Spinner } from '@/components/ui';
 import { apiFetch } from '@/lib/api';
 import { DISTRICTS, ROLE_LABEL } from '@/lib/constants';
@@ -57,15 +57,14 @@ export default function ProfilePage() {
 
       <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
         <div className="card h-fit p-6 text-center">
-          <div className="mx-auto h-28 w-28 overflow-hidden rounded-full border-4 border-cream bg-forest shadow">
-            {form.image ? (
-              <SmartImage src={form.image} alt={form.name} className="h-full w-full" iconClass="h-10 w-10" />
-            ) : (
-              <div className="grid h-full w-full place-items-center font-display text-4xl font-semibold text-white">
-                {(form.name || 'U').charAt(0).toUpperCase()}
-              </div>
-            )}
-          </div>
+          <ImageUpload
+            value={form.image}
+            onChange={(v) => setForm((f) => ({ ...f, image: v }))}
+            shape="circle"
+            maxWidth={400}
+            maxHeight={400}
+            hint="JPG, PNG or WebP · up to 5 MB"
+          />
           <h2 className="mt-4 font-display text-2xl font-semibold text-forest">{form.name || user.name}</h2>
           <p className="mt-1 break-all text-xs text-muted">{user.email}</p>
           <span className="badge mt-3 bg-forest/10 px-3 py-1 text-forest">{ROLE_LABEL[user.role] || user.role}</span>
@@ -99,11 +98,6 @@ export default function ProfilePage() {
                 <label className="label">Phone</label>
                 <input className="input" placeholder="01XXXXXXXXX" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
               </div>
-            </div>
-
-            <div>
-              <label className="label">Photo URL</label>
-              <input className="input" placeholder="https://... (ImgBB, Unsplash, etc.)" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
